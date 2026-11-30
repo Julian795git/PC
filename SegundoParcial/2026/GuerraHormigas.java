@@ -22,8 +22,8 @@ class CampoGirasoles {
     public void tomarMando() throws InterruptedException {
         semCapitant.acquire();
         //Inicio bloque CORRECCIÓN
-        Random cantAlado = new Random();
-        Random cantHormicabo = new Random();
+        //Random cantAlado = new Random();
+        //Random cantHormicabo = new Random();
         //cantAlado.nextInt(5) + 1; //cantRandom entre 1 y 5
         //cantHormicabo.nextInt(5) + 1; //lo mismo de arriba
         //Fin bloque CORRECCIÓN
@@ -113,11 +113,11 @@ class Sargento implements Runnable {
 }
 
 class Hormicabo implements Runnable {
-    private CampoGirasoles campo;
-    private final int rango = 2;
+    //private CampoGirasoles campo;
+    //private final int rango = 2;
 
     public Hormicabo (CampoGirasoles unCampo) {
-        this.campo = unCampo;
+        //this.campo = unCampo;
     }
 
     public void run() {

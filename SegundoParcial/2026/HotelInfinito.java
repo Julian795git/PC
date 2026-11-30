@@ -38,13 +38,14 @@ class CanalComunicacion {
             while (!lleno) {
                 recepcion.await();
             }
-            int[] duplicado = this.habitaciones;
-            this.habitaciones = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+            //int[] duplicado = this.habitaciones;
+            //this.habitaciones = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
             this.lleno = false;
         } finally {
             lockCanal.unlock();
         }
-        return duplicado;
+        //return duplicado;
+        return null;
     }
 
 }
@@ -52,7 +53,7 @@ class CanalComunicacion {
 class HallHotel {
     private int[] disponibilidad;
     private final Lock lockHall = new ReentrantLock();
-    private final Condition[] nivelesPrioridad = new Condition[];
+    private final Condition[] nivelesPrioridad = new Condition[10]; //Largo 10 dado para evitar error sintaxis
     boolean notificado = false;
     
     public HallHotel(int cantNiveles) {
@@ -74,7 +75,7 @@ class HallHotel {
         }
     }
 
-    public void verificarDisp(int paciencia, int nivel, int espacio) {
+    public void verificarDisp(int paciencia, int nivel, int espacio) throws InterruptedException {
         lockHall.lock();
         try {
             while (!notificado) {
@@ -101,27 +102,28 @@ public class HotelInfinito {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        CanalComunicacion canal = new CanalComunicacion();
+        //CanalComunicacion canal = new CanalComunicacion();
         System.out.println("Ingrese la cantidad de niveles de prioridad");
-        int niveles = sc.nextInt();
-        HallHotel hotel = new HallHotel(niveles);
+        //int niveles = sc.nextInt();
+        //HallHotel hotel = new HallHotel(niveles);
 
-        Recepcionista recep = new Recepcionista(); //CORRECCIÓN: falta iniciarlo
+        //Recepcionista recep = new Recepcionista(); //CORRECCIÓN: falta iniciarlo
         System.out.println("Ingrese cantidad albañiles");
         int cantAlb = sc.nextInt();
         Thread[] albañiles = new Thread[cantAlb];
         for (int i = 0; i < cantAlb; i++) {
-            albañiles[i] = new Thread(new Albañil(canal));
+            //albañiles[i] = new Thread(new Albañil(canal));
             albañiles[i].start();
         }
         System.out.println("Ingrese la cantidad de jefes");
         int cantJefes = sc.nextInt();
         Thread[] jefes = new Thread[cantJefes];
         for (int j = 0; j < cantJefes; j++) {
-            int paciencia = sc.nextInt();
-            int lugaresAOcupar = sc.nextInt();
-            jefes[j] = new Thread(new Jefe(paciencia, lugaresAOcupar)); //CORRECCIÓN: Falta el recurso compartido
+            //int paciencia = sc.nextInt();
+            //int lugaresAOcupar = sc.nextInt();
+            //jefes[j] = new Thread(new Jefe(paciencia, lugaresAOcupar)); //CORRECCIÓN: Falta el recurso compartido
             jefes[j].start();
         }
+        sc.close();
     }    
 }
